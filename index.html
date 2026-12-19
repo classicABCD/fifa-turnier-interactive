@@ -244,7 +244,7 @@ ${S.demo?`<div class="demo"><span>Gerade sind <b>Beispiel-Ergebnisse</b> drin. D
 <div class="card rv"><h3>Beste Abwehr<small>Gegentore pro Spiel</small></h3><div class="bars">${def.length?def.map(([n,v],i)=>`<div class="bar"><span>${i+1}. ${esc(n)}</span><div class="tr"><i data-w="${100-Math.min(100,v.gt/v.sp/4*100)}"></i></div><b>${(v.gt/v.sp).toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="foot">Noch keine Spiele.</p>'}</div></div></div></section>
 <section class="foot"><h2>Regeln und Annahmen</h2><ul><li>Zwei Gruppen mit je 5 Spielern, 10 Runden mit je einem Spiel pro Gruppe auf zwei Konsolen.</li><li>Jeder spielt einmal gegen jeden in seiner Gruppe, ohne Rückspiel.</li><li>Bei Punktgleichheit zählen Tordifferenz, dann mehr Tore, dann der direkte Vergleich.</li><li>Halbfinale: 1. A gegen 2. B und 1. B gegen 2. A. Kein Spiel um Platz 3.</li></ul>
 <div class="btns"><button class="btn" id="redraw">Gruppen neu auslosen</button></div><p class="save" id="save">${esc(saveMsg)}</p></section>
-<section id="keysec" class="foot"><h2>Ergebnisse eintragen</h2>${tok()?`<p>Dieses Gerät darf Ergebnisse eintragen.</p><div class="btns"><button class="btn" id="tkout">Schlüssel von diesem Gerät entfernen</button></div>`:`<p>Anschauen kann jeder. Zum Eintragen einmal pro Gerät einen GitHub-Schlüssel (Fine-grained Token mit Schreibrecht auf dieses Repo) einfügen. Er bleibt nur auf diesem Gerät.</p><form id="tkf" class="btns"><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1 1 220px;min-height:44px;font:16px Barlow,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--edge);background:#06150f;color:var(--ink)"><button class="btn gold">Speichern</button></form>`}</section>
+<section id="keysec" class="foot"><h2>Ergebnisse eintragen</h2>${tok()?`<p>Dieses Gerät darf Ergebnisse eintragen. Mit dem Einlade-Link können die anderen das auch: einmal öffnen, fertig.</p><div class="btns"><button class="btn gold" id="inv">Einlade-Link kopieren</button><button class="btn" id="tkout">Von diesem Gerät entfernen</button></div><p class="save" id="invmsg"></p>`:`<p>Anschauen kann jeder. Zum Eintragen den Einlade-Link öffnen, den der Turnierleiter verschickt. Oder hier den GitHub-Schlüssel einfügen.</p><form id="tkf" class="btns"><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1 1 220px;min-height:44px;font:16px Barlow,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--edge);background:#06150f;color:var(--ink)"><button class="btn gold">Speichern</button></form>`}</section>
 </main>
 <div class="sheet" id="sheet" hidden><form class="panel" id="form" novalidate><h3 id="ft"></h3>
 <div class="vs"><div><label for="g0" id="l0"></label><div class="step"><button type="button" data-d="g0" data-v="-1" aria-label="weniger">−</button><input id="g0" type="number" inputmode="numeric" min="0" max="30"><button type="button" data-d="g0" data-v="1" aria-label="mehr">+</button></div></div><span>:</span>
@@ -276,6 +276,7 @@ function bind(M){
     const p=[...S.groups.A,...S.groups.B];for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
     const g={A:p.slice(0,Math.ceil(p.length/2)),B:p.slice(Math.ceil(p.length/2))};commit(s=>{s.groups=g;s.results={};s.demo=false});scrollTo({top:0})});
   if($('tkf'))$('tkf').onsubmit=e=>{e.preventDefault();const v=$('tk').value.trim();if(!v)return;try{localStorage.setItem(TK,v)}catch(x){}render();refresh()};
+  if($('inv'))$('inv').onclick=async()=>{const u=location.origin+location.pathname+'#k='+tok();try{await navigator.clipboard.writeText(u);$('invmsg').textContent='Kopiert. Schick ihn in eure Gruppe, nicht öffentlich posten.'}catch(e){$('invmsg').textContent=u}};
   if($('tkout'))$('tkout').onclick=()=>{try{localStorage.removeItem(TK)}catch(x){}render()};
   $('yes').onclick=()=>{$('ask').hidden=true;const f=ask;ask=null;f&&f()};
   $('no').onclick=()=>{$('ask').hidden=true;ask=null};
@@ -341,6 +342,8 @@ async function commit(fn){
   busy=false
 }
 function start(){
+  const m=location.hash.match(/^#k=([A-Za-z0-9_]+)$/);
+  if(m){try{localStorage.setItem(TK,m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
   render();refresh();
   setInterval(()=>{if(document.visibilityState==='visible')refresh()},tok()?15000:60000);
   addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()})
