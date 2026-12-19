@@ -1,6 +1,6 @@
 {
  "v": 2,
- "rev": 15,
+ "rev": 16,
  "demo": false,
  "groups": {
   "A": [
@@ -67,6 +67,16 @@
    "g": [
     8,
     1
+   ]
+  },
+  "A:Alex:Jannik": {
+   "p": [
+    "Alex",
+    "Jannik"
+   ],
+   "g": [
+    0,
+    9
    ]
   }
  }
