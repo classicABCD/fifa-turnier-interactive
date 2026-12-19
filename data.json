@@ -1,0 +1,22 @@
+{
+ "v": 2,
+ "rev": 7,
+ "demo": false,
+ "groups": {
+  "A": [
+   "Emre",
+   "Marc",
+   "Jannik",
+   "Georg",
+   "Denes"
+  ],
+  "B": [
+   "Arbër",
+   "Jonas",
+   "Alex",
+   "Noel",
+   "Marvin"
+  ]
+ },
+ "results": {}
+}
