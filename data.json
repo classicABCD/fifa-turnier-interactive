@@ -1,21 +1,21 @@
 {
  "v": 2,
- "rev": 7,
+ "rev": 8,
  "demo": false,
  "groups": {
   "A": [
-   "Emre",
-   "Marc",
    "Jannik",
-   "Georg",
-   "Denes"
+   "Denes",
+   "Emre",
+   "Noel",
+   "Alex"
   ],
   "B": [
+   "Marvin",
+   "Georg",
    "Arbër",
    "Jonas",
-   "Alex",
-   "Noel",
-   "Marvin"
+   "Marc"
   ]
  },
  "results": {}
