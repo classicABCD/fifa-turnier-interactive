@@ -1,6 +1,6 @@
 {
  "v": 2,
- "rev": 30,
+ "rev": 31,
  "demo": false,
  "groups": {
   "A": [
@@ -197,6 +197,16 @@
    "g": [
     10,
     1
+   ]
+  },
+  "B:Marvin:Georg": {
+   "p": [
+    "Marvin",
+    "Georg"
+   ],
+   "g": [
+    0,
+    0
    ]
   }
  }
