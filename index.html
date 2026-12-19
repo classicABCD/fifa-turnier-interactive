@@ -330,7 +330,8 @@ async function commit(fn){
   const t=tok();if(!t){setSave('Ohne Schlüssel nur auf diesem Gerät gespeichert.');return}
   busy=true;setSave('Speichert …');
   try{
-    for(let i=0;i<3;i++){
+    for(let i=0;i<6;i++){
+      if(i)await new Promise(r=>setTimeout(r,400+Math.random()*1200*i));
       const x=await pull();fn(x.data);x.data.rev=(x.data.rev|0)+1;
       const r=await fetch(API,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t},body:JSON.stringify({message:'Ergebnis aktualisiert',content:enc(JSON.stringify(x.data,null,1)+'\n'),sha:x.sha})});
       if(r.ok){const j=await r.json();sha=j.content.sha;busy=false;apply(x.data);setSave('Für alle gespeichert.');return}
